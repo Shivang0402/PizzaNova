@@ -18,4 +18,15 @@ app.use("/api/inventory", inventoryRoutes);
 app.use("/api/pizza", pizzaRoutes);
 app.use("/api/order", orderRoutes);
 
+if (process.env.NODE_ENV === "production") {
+  const frontendPath = path.join(__dirname, "../../frontend/dist");
+
+  // Keep missing API routes and uploads out of the React fallback.
+  app.use(["/api", "/uploads"], (req, res) => res.sendStatus(404));
+  app.use(express.static(frontendPath));
+  app.get("/{*splat}", (req, res) => {
+    res.sendFile(path.join(frontendPath, "index.html"));
+  });
+}
+
 module.exports = app;
