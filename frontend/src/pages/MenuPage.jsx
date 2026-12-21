@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Pizza } from 'lucide-react';
 import AppHeader from '../components/AppHeader';
 import BackButton from '../components/BackButton';
@@ -59,14 +59,11 @@ function MenuPage() {
               <div className="home-menu-panel__icon" aria-hidden="true">
                 <Pizza size={24} />
               </div>
-              <p>Sign in to explore our menu and place an order.</p>
-              <button
-                className="btn btn--primary btn--small"
-                type="button"
-                onClick={() => navigate('/login')}
-              >
-                Sign In
-              </button>
+              <p>Log in or create an account to see the menu and order.</p>
+              <div className="home-account-actions">
+                <Link className="btn btn--secondary btn--small" to="/login">Login</Link>
+                <Link className="btn btn--primary btn--small" to="/register">Register</Link>
+              </div>
             </div>
           )}
 

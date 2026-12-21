@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, ChefHat, Flame, Pizza, Sprout } from 'lucide-react';
 import AppHeader from '../components/AppHeader';
 import ActiveOrderStrip from '../components/ActiveOrderStrip';
@@ -11,13 +11,6 @@ import { getUser } from '../services/session';
 import { getPizzas } from '../services/pizzaService';
 import '../styles/home.css';
 
-const HERO_IMAGES = [
-  '/uploads/hero/hero-1.jpg',
-  '/uploads/hero/hero-2.jpg',
-  '/uploads/hero/hero-3.jpg',
-  '/uploads/hero/hero-4.jpg',
-];
-
 function Home() {
   const navigate = useNavigate();
   const user = getUser();
@@ -25,14 +18,6 @@ function Home() {
   const [pizzas, setPizzas] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [heroIndex, setHeroIndex] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setHeroIndex((current) => (current + 1) % HERO_IMAGES.length);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -63,37 +48,23 @@ function Home() {
       <AppHeader />
       <main className="home-main">
         <section className="home-hero">
-          <div className="home-hero__bg" aria-hidden="true">
-            {HERO_IMAGES.map((src, index) => (
-              <img
-                key={src}
-                className={`home-hero__bg-image${index === heroIndex ? ' home-hero__bg-image--active' : ''}`}
-                src={src}
-                alt=""
-              />
-            ))}
-            <div className="home-hero__overlay" />
-          </div>
-          <div className="home-hero__greeting">
-            <p className="home-hero__greeting-eyebrow">{user ? 'Hello,' : 'Welcome to'}</p>
-            <h2 className="home-hero__greeting-name">
-              {user ? user.name.split(' ')[0] : 'PizzaNova'}
-            </h2>
-          </div>
+          <img className="home-hero__photo" src="/hero-pizza.jpg" alt="" fetchPriority="high" />
           <div className="home-hero__content">
-            <span className="home-hero__chip">Crafted in every slice</span>
+            <p className="home-hero__eyebrow">
+              <Flame size={18} aria-hidden="true" />
+              {user ? 'Welcome back, ' + user.name.split(' ')[0] : 'Baked to order'}
+            </p>
             <h1 className="home-hero__title">
-              Handcrafted <span>Pizza</span>. Delivered Fresh.
+              Your pizza.<br /><em>Your way.</em>
             </h1>
             <p className="home-hero__subtitle">
-              Experience artisanal flavors delivered with tech-speed precision. Your perfect slice
-              is just a click away.
+              Pick a favorite from the menu or build your own, from the crust to the last topping.
             </p>
             <div className="home-hero__actions">
-              <button className="btn btn--primary" type="button" onClick={() => navigate('/menu')}>
-                Order Now
-                <ArrowRight size={18} />
-              </button>
+              <Link className="btn btn--primary" to="/menu">
+                View menu <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <Link className="btn home-hero__build" to="/pizza-builder">Build your own</Link>
             </div>
           </div>
         </section>
@@ -110,7 +81,7 @@ function Home() {
               Build Your <span>Own Pizza</span>
             </h2>
             <p className="home-builder-banner__text">
-              Pick your base, sauce, cheese and toppings — create your perfect slice from scratch.
+              Choose a crust, add your sauce and cheese, then pile on your favorite toppings.
             </p>
             <button
               className="btn btn--primary"
@@ -150,10 +121,11 @@ function Home() {
               <div className="home-menu-panel__icon" aria-hidden="true">
                 <Pizza size={24} />
               </div>
-              <p>Sign in to explore our menu and place an order.</p>
-              <button className="btn btn--primary btn--small" type="button" onClick={() => navigate('/login')}>
-                Sign In
-              </button>
+              <p>Log in or create an account to see the menu and order.</p>
+              <div className="home-account-actions">
+                <Link className="btn btn--secondary btn--small" to="/login">Login</Link>
+                <Link className="btn btn--primary btn--small" to="/register">Register</Link>
+              </div>
             </div>
           )}
 

@@ -1,5 +1,5 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { ShoppingCart, User } from 'lucide-react';
+import { ShoppingCart, Pizza } from 'lucide-react';
 import { getUser } from '../services/session';
 import { getCartCount } from '../services/cartService';
 import '../styles/header.css';
@@ -34,7 +34,8 @@ function AppHeader() {
       <div className="app-header__inner">
         <div className="app-header__left">
           <Link className="app-header__brand" to="/">
-            PizzaNova
+            <Pizza size={23} aria-hidden="true" />
+            <span>Pizza<strong>Nova</strong></span>
           </Link>
           <nav className="app-header__links" aria-label="Main">
             {navLinks.map(({ to, label, end }) => (
@@ -84,10 +85,10 @@ function AppHeader() {
               {getInitials(user.name)}
             </button>
           ) : (
-            <button className="app-header__signin" type="button" onClick={() => navigate('/login')}>
-              <User size={16} />
-              Sign In
-            </button>
+            <>
+              <Link className="app-header__login" to="/login">Login</Link>
+              <Link className="app-header__register" to="/register">Register</Link>
+            </>
           )}
         </div>
       </div>
