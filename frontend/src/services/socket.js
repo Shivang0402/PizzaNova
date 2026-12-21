@@ -1,11 +1,12 @@
 import { io } from 'socket.io-client';
 import { getToken } from './session';
+import { backendOrigin } from './backend';
 
 let socket = null;
 
 export function getSocket() {
   if (socket) return socket;
-  socket = io(window.location.origin, {
+  socket = io(backendOrigin, {
     auth: { token: getToken() },
     transports: ['websocket', 'polling'],
   });

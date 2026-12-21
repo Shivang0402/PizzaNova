@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/uploads/:path*", "destination": "https://pizzanova.onrender.com/uploads/:path*" },
+    { "source": "/verify-email/:token", "destination": "/index.html" },
+    { "source": "/reset-password/:token", "destination": "/index.html" }
+  ]
+}

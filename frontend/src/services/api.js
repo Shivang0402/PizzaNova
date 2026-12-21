@@ -1,4 +1,5 @@
 import { getToken, clearSession } from './session';
+import { backendOrigin } from './backend';
 
 export const AUTH_EVENT = 'pizzanova:session-cleared';
 
@@ -7,7 +8,7 @@ async function apiRequest(path, { method = 'GET', body, params } = {}) {
   const headers = { 'Content-Type': 'application/json' };
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  let url = `/api${path}`;
+  let url = `${backendOrigin}/api${path}`;
   if (params) {
     const query = new URLSearchParams(
       Object.entries(params).filter(([, value]) => value != undefined),
