@@ -128,7 +128,9 @@ const registerUser = async (req, res) => {
     if (existingUser) {
       return res.status(400).json({
         success: false,
-        message: "User already exists",
+        message: existingUser.email === email
+          ? "This email address is already registered."
+          : "This phone number is already registered.",
       });
     }
 
@@ -147,21 +149,34 @@ const registerUser = async (req, res) => {
 
     const verificationLink = `${FRONTEND_URL}/verify-email/${verificationToken}`;
 
-    await transporter.sendMail({
-      from: process.env.EMAIL_USER,
-      to: user.email,
-      subject: "Verify your PizzaNova account",
-      html: renderEmail({
-        title: "Verify your email",
-        greeting: `Hello ${user.name},`,
-        bodyHtml: `
-          <p style="margin:0 0 4px;font-family:Arial, Helvetica, sans-serif;font-size:14px;line-height:1.6;color:#44403c;">
-            Welcome to PizzaNova! Confirm your email address to activate your account and start ordering.
-          </p>`,
-        ctaText: "Verify Email",
-        ctaHref: verificationLink,
-      }),
-    });
+    try {
+      await transporter.sendMail({  
+        from: process.env.EMAIL_USER,  
+        to: user.email,  
+        subject: "Verify your PizzaNova account",  
+        html: renderEmail({  
+          title: "Verify your email",  
+          greeting: `Hello ${user.name},`,  
+          bodyHtml: `  
+            <p style="margin:0 0 4px;font-family:Arial, Helvetica, sans-serif;font-size:14px;line-height:1.6;color:#44403c;">  
+              Welcome to PizzaNova! Confirm your email address to activate your account and start ordering.  
+            </p>`,  
+          ctaText: "Verify Email",  
+          ctaHref: verificationLink,  
+        }),  
+      });
+    } catch (error) {
+      console.error("Registration email failed", error.code || error.name);
+      await User.deleteOne({
+        _id: user._id,
+        verificationToken,
+        isVerified: false,
+      });
+      return res.status(503).json({
+        success: false,
+        message: "Could not send the verification email. Please try registering again.",
+      });
+    }
 
     return res.status(201).json({
       message: "Registration Sucessfull. Please verify your email to log in.",
