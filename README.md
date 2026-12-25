@@ -170,6 +170,22 @@ node backend/src/seed/createAdmin.js admin@example.com admin123
 ```
 
 
+### Create a verified customer without email
+
+Use only an account you control. Confirm that `DB` points to the intended MongoDB database.
+Set `SEED_EMAIL`, `SEED_PHONE` (10 digits), `SEED_PASSWORD` (a strong unique password)
+and optionally `SEED_NAME` in your shell or local untracked `.env` file.
+From the repository root run
+
+```sh
+npm run seed:user --prefix backend
+```
+
+The command reads the shell environment first, then `backend/.env`, then the root `.env`.
+It creates a verified customer or verifies a pending customer only if email, phone
+and password all match. It never changes passwords or admin accounts.
+Remove the seed variables after use. Normal signup still requires email verification.
+
 > Menu pizzas are **not seeded**. They should be added using the Admin Dashboard.
 
 ---
