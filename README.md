@@ -129,7 +129,9 @@ npm install --prefix frontend
 
 # Environment Variables
 
-Create a `.env` file inside the **backend** directory.
+The server and seed scripts read environment variables first, then `backend/.env`, then the repository root `.env`. Set `DB` in one location to avoid accidentally targeting a different database.
+
+If Atlas reports `querySrv ECONNREFUSED`, you can set `DNS_SERVERS=8.8.8.8,8.8.4.4` in your local `.env` if your network allows Google Public DNS. This overrides Node's DNS resolver for the backend and seed processes. Leave it unset for the system default.
 
 ```env
 PORT=4404

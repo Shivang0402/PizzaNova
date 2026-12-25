@@ -227,8 +227,18 @@ const placeOrder = async (req, res) => {
 
     const razorpayOrder = await createRazorpayOrder(order).catch(async (razorpayError) => {
       await Order.deleteOne({ _id: order._id }).catch(() => {});
+      if (razorpayError?.statusCode === 401) {
+        console.error("Razorpay rejected order creation. Check RAZORPAY_API_KEY and RAZORPAY_API_SECRET on the backend.");
+        return null;
+      }
       throw razorpayError;
     });
+
+    if (!razorpayOrder) {
+      return res.status(502).json({
+        message: "Razorpay rejected the store's credentials. Your login is still valid.",
+      });
+    }
 
     return res.status(201).json({
       success: true,

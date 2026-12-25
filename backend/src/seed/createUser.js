@@ -1,13 +1,8 @@
-const path = require("node:path");
+require("../config/env");
 const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
 const User = require("../models/userModel");
 const { isValidEmail, isValidPhone, isStrongEnough, MAX_NAME_LENGTH } = require("../utils/validators");
-
-require("dotenv").config({
-  path: [path.resolve(__dirname, "../../.env"), path.resolve(__dirname, "../../../.env")],
-  quiet: true,
-});
 
 async function seedUser() {
   const name = process.env.SEED_NAME?.trim() || "Test User";
